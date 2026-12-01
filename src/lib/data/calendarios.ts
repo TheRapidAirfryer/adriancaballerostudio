@@ -25,6 +25,7 @@ export const calendarios: ClienteCalendario[] = [
     name: "JF Marítimos",
     logo: "/clients/jflogo.png",
     meses: [
+      { slug: "diciembre-2026", label: "Diciembre 2026" },
       { slug: "noviembre-2026", label: "Noviembre 2026" },
       { slug: "octubre-2026", label: "Octubre 2026" },
     ],
