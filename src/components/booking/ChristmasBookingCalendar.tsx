@@ -28,6 +28,7 @@ const TIME_SLOTS = [
 // el día siga teniendo otros espacios disponibles.
 const RESERVED_SLOTS: Record<number, string[]> = {
   17: ["7:30 p.m."],
+  22: ["8:00 p.m."],
   23: ["3:00 p.m."],
 };
 
