@@ -1,0 +1,137 @@
+"use client";
+
+import { useState } from "react";
+import { siteConfig } from "@/lib/site-config";
+import { cn } from "@/lib/utils";
+
+const YEAR = 2026;
+const MONTH = 11; // Diciembre (0-indexado)
+const DAYS_IN_MONTH = new Date(YEAR, MONTH + 1, 0).getDate();
+const WEEKDAY_LABELS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+const UNAVAILABLE_DAYS = new Set([24, 31]);
+const PAST_CUTOFF_DAY = 15; // Los días 1–15 ya pasaron.
+
+const TIME_SLOTS = [
+  "6:00 a.m.",
+  "7:30 a.m.",
+  "9:00 a.m.",
+  "10:30 a.m.",
+  "12:00 p.m.",
+  "1:30 p.m.",
+  "3:00 p.m.",
+  "4:30 p.m.",
+  "6:00 p.m.",
+  "7:30 p.m.",
+];
+
+function dayStatus(day: number): "past" | "unavailable" | "available" {
+  if (day <= PAST_CUTOFF_DAY) return "past";
+  if (UNAVAILABLE_DAYS.has(day)) return "unavailable";
+  return "available";
+}
+
+export function ChristmasBookingCalendar() {
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+
+  const firstWeekday = new Date(YEAR, MONTH, 1).getDay();
+  const cells: (number | null)[] = [
+    ...Array.from({ length: firstWeekday }, () => null),
+    ...Array.from({ length: DAYS_IN_MONTH }, (_, i) => i + 1),
+  ];
+
+  const handleSelectDay = (day: number) => {
+    if (dayStatus(day) !== "available") return;
+    setSelectedDay(day);
+    setSelectedTime(null);
+  };
+
+  const whatsappHref =
+    selectedDay && selectedTime
+      ? `${siteConfig.contact.whatsappLink}?text=${encodeURIComponent(
+          `Hola! Quiero agendar una sesión de fotos navideñas para el ${selectedDay} de diciembre a las ${selectedTime}.`
+        )}`
+      : null;
+
+  return (
+    <div className="flex flex-col gap-10">
+      <div>
+        <div className="mb-4 flex items-center gap-6 font-mono text-[11px] uppercase tracking-wide text-neutral-500">
+          <span className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-black" /> Disponible
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /> No disponible
+          </span>
+        </div>
+
+        <div className="grid grid-cols-7 gap-1.5 text-center sm:gap-2">
+          {WEEKDAY_LABELS.map((label) => (
+            <div key={label} className="pb-2 font-mono text-[11px] uppercase tracking-wide text-neutral-500">
+              {label}
+            </div>
+          ))}
+          {cells.map((day, i) => {
+            if (day === null) return <div key={`blank-${i}`} />;
+            const status = dayStatus(day);
+            const isSelected = selectedDay === day;
+            return (
+              <button
+                key={day}
+                type="button"
+                disabled={status !== "available"}
+                onClick={() => handleSelectDay(day)}
+                aria-pressed={isSelected}
+                className={cn(
+                  "flex aspect-square items-center justify-center rounded-full text-sm font-medium transition-colors",
+                  status === "available" && !isSelected && "bg-neutral-100 text-black hover:bg-black hover:text-white",
+                  status !== "available" && "cursor-not-allowed text-neutral-300",
+                  isSelected && "bg-black text-white"
+                )}
+              >
+                {day}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {selectedDay ? (
+        <div>
+          <p className="mb-4 font-mono text-[11px] uppercase tracking-wide text-neutral-500">
+            Horarios para el {selectedDay} de diciembre
+          </p>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            {TIME_SLOTS.map((time) => (
+              <button
+                key={time}
+                type="button"
+                onClick={() => setSelectedTime(time)}
+                aria-pressed={selectedTime === time}
+                className={cn(
+                  "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
+                  selectedTime === time
+                    ? "border-black bg-black text-white"
+                    : "border-black/15 text-black hover:border-black"
+                )}
+              >
+                {time}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {whatsappHref ? (
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-full items-center justify-center rounded-full bg-black px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 sm:w-auto"
+        >
+          Agendar
+        </a>
+      ) : null}
+    </div>
+  );
+}
