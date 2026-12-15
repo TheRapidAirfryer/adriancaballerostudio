@@ -73,7 +73,7 @@ export function ChristmasBookingCalendar() {
   const whatsappHref =
     selectedDay && selectedTime
       ? `${siteConfig.contact.whatsappLink}?text=${encodeURIComponent(
-          `Hola! Quiero agendar una sesión de fotos navideñas para el ${selectedDay} de diciembre a las ${selectedTime}.`
+          `¡Hola! Me gustaría agendar una sesión de fotos navideñas para el ${selectedDay} de diciembre a las ${selectedTime}. ¿Confirmamos la cita?`
         )}`
       : null;
 
