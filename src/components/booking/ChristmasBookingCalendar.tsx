@@ -24,6 +24,30 @@ const TIME_SLOTS = [
   "7:30 p.m.",
 ];
 
+// Horarios ya apartados por un cliente — se muestran deshabilitados aunque
+// el día siga teniendo otros espacios disponibles.
+const RESERVED_SLOTS: Record<number, string[]> = {
+  17: ["7:00 p.m."],
+  23: ["3:00 p.m."],
+};
+
+function parseTimeToMinutes(label: string): number {
+  const match = label.match(/^(\d+):(\d+)\s*(a\.m\.|p\.m\.)$/i);
+  if (!match) return 0;
+  const [, hourStr, minuteStr, meridiem] = match;
+  let hour = Number(hourStr) % 12;
+  if (meridiem.toLowerCase() === "p.m.") hour += 12;
+  return hour * 60 + Number(minuteStr);
+}
+
+function slotsForDay(day: number): { time: string; reserved: boolean }[] {
+  const reserved = RESERVED_SLOTS[day] ?? [];
+  const allTimes = Array.from(new Set([...TIME_SLOTS, ...reserved])).sort(
+    (a, b) => parseTimeToMinutes(a) - parseTimeToMinutes(b)
+  );
+  return allTimes.map((time) => ({ time, reserved: reserved.includes(time) }));
+}
+
 function dayStatus(day: number): "past" | "unavailable" | "available" {
   if (day <= PAST_CUTOFF_DAY) return "past";
   if (UNAVAILABLE_DAYS.has(day)) return "unavailable";
@@ -102,17 +126,18 @@ export function ChristmasBookingCalendar() {
             Horarios para el {selectedDay} de diciembre
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {TIME_SLOTS.map((time) => (
+            {slotsForDay(selectedDay).map(({ time, reserved }) => (
               <button
                 key={time}
                 type="button"
+                disabled={reserved}
                 onClick={() => setSelectedTime(time)}
                 aria-pressed={selectedTime === time}
                 className={cn(
                   "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
-                  selectedTime === time
-                    ? "border-black bg-black text-white"
-                    : "border-black/15 text-black hover:border-black"
+                  reserved && "cursor-not-allowed border-black/10 text-neutral-300 line-through",
+                  !reserved && selectedTime === time && "border-black bg-black text-white",
+                  !reserved && selectedTime !== time && "border-black/15 text-black hover:border-black"
                 )}
               >
                 {time}
