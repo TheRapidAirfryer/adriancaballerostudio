@@ -8,7 +8,7 @@ const YEAR = 2026;
 const MONTH = 11; // Diciembre (0-indexado)
 const DAYS_IN_MONTH = new Date(YEAR, MONTH + 1, 0).getDate();
 const WEEKDAY_LABELS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-const UNAVAILABLE_DAYS = new Set([24, 31]);
+const UNAVAILABLE_DAYS = new Set([24, 26, 27, 31]);
 const PAST_CUTOFF_DAY = 15; // Los días 1–15 ya pasaron.
 
 const TIME_SLOTS = [
@@ -32,6 +32,12 @@ const RESERVED_SLOTS: Record<number, string[]> = {
   23: ["3:00 p.m."],
 };
 
+// Días con horario reducido: solo se ofrecen espacios dentro de este rango.
+const DAY_TIME_LIMITS: Record<number, { from?: string; to?: string }> = {
+  19: { to: "4:30 p.m." },
+  22: { from: "4:30 p.m." },
+};
+
 function parseTimeToMinutes(label: string): number {
   const match = label.match(/^(\d+):(\d+)\s*(a\.m\.|p\.m\.)$/i);
   if (!match) return 0;
@@ -41,12 +47,21 @@ function parseTimeToMinutes(label: string): number {
   return hour * 60 + Number(minuteStr);
 }
 
-function slotsForDay(day: number): { time: string; reserved: boolean }[] {
+function slotsForDay(day: number): { time: string; disabled: boolean }[] {
   const reserved = RESERVED_SLOTS[day] ?? [];
+  const limits = DAY_TIME_LIMITS[day];
   const allTimes = Array.from(new Set([...TIME_SLOTS, ...reserved])).sort(
     (a, b) => parseTimeToMinutes(a) - parseTimeToMinutes(b)
   );
-  return allTimes.map((time) => ({ time, reserved: reserved.includes(time) }));
+  return allTimes.map((time) => {
+    const minutes = parseTimeToMinutes(time);
+    const outOfRange = Boolean(
+      limits &&
+        ((limits.from && minutes < parseTimeToMinutes(limits.from)) ||
+          (limits.to && minutes > parseTimeToMinutes(limits.to)))
+    );
+    return { time, disabled: reserved.includes(time) || outOfRange };
+  });
 }
 
 function dayStatus(day: number): "past" | "unavailable" | "available" {
@@ -127,18 +142,18 @@ export function ChristmasBookingCalendar() {
             Horarios para el {selectedDay} de diciembre
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {slotsForDay(selectedDay).map(({ time, reserved }) => (
+            {slotsForDay(selectedDay).map(({ time, disabled }) => (
               <button
                 key={time}
                 type="button"
-                disabled={reserved}
+                disabled={disabled}
                 onClick={() => setSelectedTime(time)}
                 aria-pressed={selectedTime === time}
                 className={cn(
                   "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
-                  reserved && "cursor-not-allowed border-black/10 text-neutral-300 line-through",
-                  !reserved && selectedTime === time && "border-black bg-black text-white",
-                  !reserved && selectedTime !== time && "border-black/15 text-black hover:border-black"
+                  disabled && "cursor-not-allowed border-black/10 text-neutral-300 line-through",
+                  !disabled && selectedTime === time && "border-black bg-black text-white",
+                  !disabled && selectedTime !== time && "border-black/15 text-black hover:border-black"
                 )}
               >
                 {time}
