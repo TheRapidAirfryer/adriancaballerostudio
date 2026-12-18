@@ -1,0 +1,377 @@
+[
+  {
+    "slug": "restaurante-basica",
+    "nombre": "Fogón Catracho",
+    "rubro": "Restaurante",
+    "tipo": "basica",
+    "descripcion": "Cocina hondureña a la leña. Todo en una página: nuestro menú, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#b4472a"
+  },
+  {
+    "slug": "restaurante-profesional",
+    "nombre": "Fogón Catracho",
+    "rubro": "Restaurante",
+    "tipo": "profesional",
+    "descripcion": "Cocina hondureña a la leña. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Menú",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#b4472a"
+  },
+  {
+    "slug": "barberia-basica",
+    "nombre": "Barber Club 504",
+    "rubro": "Barbería",
+    "tipo": "basica",
+    "descripcion": "Cortes clásicos y modernos. Todo en una página: servicios y precios, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#c9a227"
+  },
+  {
+    "slug": "barberia-profesional",
+    "nombre": "Barber Club 504",
+    "rubro": "Barbería",
+    "tipo": "profesional",
+    "descripcion": "Cortes clásicos y modernos. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#c9a227"
+  },
+  {
+    "slug": "transporte-basica",
+    "nombre": "TransRuta HN",
+    "rubro": "Transporte",
+    "tipo": "basica",
+    "descripcion": "Transporte de carga y personal. Todo en una página: nuestros servicios, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#1d4ed8"
+  },
+  {
+    "slug": "transporte-profesional",
+    "nombre": "TransRuta HN",
+    "rubro": "Transporte",
+    "tipo": "profesional",
+    "descripcion": "Transporte de carga y personal. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#1d4ed8"
+  },
+  {
+    "slug": "clinica-odontologica-basica",
+    "nombre": "Sonrisa Plena",
+    "rubro": "Clínica odontológica",
+    "tipo": "basica",
+    "descripcion": "Clínica dental familiar. Todo en una página: tratamientos, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#0e9aa7"
+  },
+  {
+    "slug": "clinica-odontologica-profesional",
+    "nombre": "Sonrisa Plena",
+    "rubro": "Clínica odontológica",
+    "tipo": "profesional",
+    "descripcion": "Clínica dental familiar. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#0e9aa7"
+  },
+  {
+    "slug": "hospital-basica",
+    "nombre": "Hospital San Gabriel",
+    "rubro": "Hospital",
+    "tipo": "basica",
+    "descripcion": "Atención médica las 24 horas. Todo en una página: especialidades y servicios, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#1563c4"
+  },
+  {
+    "slug": "hospital-profesional",
+    "nombre": "Hospital San Gabriel",
+    "rubro": "Hospital",
+    "tipo": "profesional",
+    "descripcion": "Atención médica las 24 horas. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#1563c4"
+  },
+  {
+    "slug": "tienda-en-linea-basica",
+    "nombre": "Moda Lila",
+    "rubro": "Tienda en línea",
+    "tipo": "basica",
+    "descripcion": "Ropa y accesorios con envío a todo el país. Todo en una página: lo más vendido, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#7c3aed"
+  },
+  {
+    "slug": "tienda-en-linea-profesional",
+    "nombre": "Moda Lila",
+    "rubro": "Tienda en línea",
+    "tipo": "profesional",
+    "descripcion": "Ropa y accesorios con envío a todo el país. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Catálogo",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#7c3aed"
+  },
+  {
+    "slug": "salon-de-belleza-basica",
+    "nombre": "Bella Rosé",
+    "rubro": "Salón de belleza",
+    "tipo": "basica",
+    "descripcion": "Salón de belleza y uñas. Todo en una página: servicios, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#c2577b"
+  },
+  {
+    "slug": "salon-de-belleza-profesional",
+    "nombre": "Bella Rosé",
+    "rubro": "Salón de belleza",
+    "tipo": "profesional",
+    "descripcion": "Salón de belleza y uñas. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#c2577b"
+  },
+  {
+    "slug": "mudanzas-basica",
+    "nombre": "Mudanzas Express HN",
+    "rubro": "Servicios de mudanzas",
+    "tipo": "basica",
+    "descripcion": "Mudanzas residenciales y de oficina. Todo en una página: servicios, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#ea580c"
+  },
+  {
+    "slug": "mudanzas-profesional",
+    "nombre": "Mudanzas Express HN",
+    "rubro": "Servicios de mudanzas",
+    "tipo": "profesional",
+    "descripcion": "Mudanzas residenciales y de oficina. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#ea580c"
+  },
+  {
+    "slug": "trabajos-en-madera-basica",
+    "nombre": "Carpintería El Roble",
+    "rubro": "Trabajos en madera",
+    "tipo": "basica",
+    "descripcion": "Muebles a la medida en madera sólida. Todo en una página: lo que hacemos, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#8b5a2b"
+  },
+  {
+    "slug": "trabajos-en-madera-profesional",
+    "nombre": "Carpintería El Roble",
+    "rubro": "Trabajos en madera",
+    "tipo": "profesional",
+    "descripcion": "Muebles a la medida en madera sólida. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#8b5a2b"
+  },
+  {
+    "slug": "electricidad-basica",
+    "nombre": "VoltPro Electricidad",
+    "rubro": "Trabajos de electricidad",
+    "tipo": "basica",
+    "descripcion": "Instalaciones eléctricas residenciales e industriales. Todo en una página: servicios, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#facc15"
+  },
+  {
+    "slug": "electricidad-profesional",
+    "nombre": "VoltPro Electricidad",
+    "rubro": "Trabajos de electricidad",
+    "tipo": "profesional",
+    "descripcion": "Instalaciones eléctricas residenciales e industriales. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#facc15"
+  },
+  {
+    "slug": "pintura-basica",
+    "nombre": "ColorMax Pinturas",
+    "rubro": "Trabajos de pintura",
+    "tipo": "basica",
+    "descripcion": "Pintura residencial y comercial. Todo en una página: servicios, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#0891b2"
+  },
+  {
+    "slug": "pintura-profesional",
+    "nombre": "ColorMax Pinturas",
+    "rubro": "Trabajos de pintura",
+    "tipo": "profesional",
+    "descripcion": "Pintura residencial y comercial. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#0891b2"
+  },
+  {
+    "slug": "control-de-plagas-basica",
+    "nombre": "FumiSegura",
+    "rubro": "Control de plagas",
+    "tipo": "basica",
+    "descripcion": "Fumigación y control de plagas. Todo en una página: plagas que controlamos, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#15803d"
+  },
+  {
+    "slug": "control-de-plagas-profesional",
+    "nombre": "FumiSegura",
+    "rubro": "Control de plagas",
+    "tipo": "profesional",
+    "descripcion": "Fumigación y control de plagas. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#15803d"
+  },
+  {
+    "slug": "escuela-basica",
+    "nombre": "Centro Educativo Nuevo Horizonte",
+    "rubro": "Escuela",
+    "tipo": "basica",
+    "descripcion": "Pre-básica, básica y bachillerato bilingüe. Todo en una página: programas académicos, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#1e40af"
+  },
+  {
+    "slug": "escuela-profesional",
+    "nombre": "Centro Educativo Nuevo Horizonte",
+    "rubro": "Escuela",
+    "tipo": "profesional",
+    "descripcion": "Pre-básica, básica y bachillerato bilingüe. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Programas",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#1e40af"
+  },
+  {
+    "slug": "consultoria-basica",
+    "nombre": "Estrategia Plus Consultores",
+    "rubro": "Consultoría",
+    "tipo": "basica",
+    "descripcion": "Consultoría empresarial y financiera. Todo en una página: servicios, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#0f766e"
+  },
+  {
+    "slug": "consultoria-profesional",
+    "nombre": "Estrategia Plus Consultores",
+    "rubro": "Consultoría",
+    "tipo": "profesional",
+    "descripcion": "Consultoría empresarial y financiera. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Servicios",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#0f766e"
+  },
+  {
+    "slug": "abogados-basica",
+    "nombre": "Mejía & Asociados",
+    "rubro": "Abogados",
+    "tipo": "basica",
+    "descripcion": "Bufete de abogados y notaría. Todo en una página: áreas de práctica, nosotros, opiniones y contacto.",
+    "paginas": [
+      "Inicio"
+    ],
+    "color": "#9a7b4f"
+  },
+  {
+    "slug": "abogados-profesional",
+    "nombre": "Mejía & Asociados",
+    "rubro": "Abogados",
+    "tipo": "profesional",
+    "descripcion": "Bufete de abogados y notaría. Sitio completo con páginas, formulario de contacto, preguntas frecuentes y galería.",
+    "paginas": [
+      "Inicio",
+      "Áreas de práctica",
+      "Nosotros",
+      "Contacto"
+    ],
+    "color": "#9a7b4f"
+  }
+]

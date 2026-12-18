@@ -258,7 +258,7 @@ export default [
     rubro: "Trabajos de electricidad",
     nombre: "VoltPro Electricidad",
     icono: "zap",
-    colores: { primario: "#facc15", acento: "#2563eb", oscuro: "#111827", claro: "#f9fafb" },
+    colores: { primario: "#facc15", acento: "#fb923c", oscuro: "#111827", claro: "#f9fafb" },
     fuentes: { titulos: "Space Grotesk", texto: "Inter" },
     estilo: { hero: "oscuro", radio: "10px" },
     eslogan: "Instalaciones eléctricas residenciales e industriales",

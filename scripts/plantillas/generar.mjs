@@ -55,7 +55,7 @@ function luminancia(hex) {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
-const esClaro = (hex) => luminancia(hex) > 0.4;
+const esClaro = (hex) => luminancia(hex) > 0.3;
 
 function waLink(r, tipo, extra = "") {
   const texto = `Hola Adrián, vi la plantilla "${r.nombre}" (${r.rubro}, ${tipo}) y me interesa una página así para mi negocio.${extra}`;
@@ -171,7 +171,7 @@ const mapa = (r) =>
 
 // ---------- documento ----------
 
-function documento(r, tipo, { titulo, pagina, cuerpo, nav }) {
+function documento(r, tipo, { titulo, pagina, cuerpo, nav, estiloHero = r.estilo.hero }) {
   const descripcion = `${r.nombre}: ${r.eslogan}. Plantilla de sitio web ${tipo} para ${r.rubro}.`;
   return `<!doctype html>
 <html lang="es">
@@ -188,7 +188,7 @@ function documento(r, tipo, { titulo, pagina, cuerpo, nav }) {
   <link rel="stylesheet" href="../_base/plantilla.css" />
   <style>${variables(r)}</style>
 </head>
-<body class="tipo-${tipo === "Profesional" ? "pro" : "basica"} hero-${r.estilo.hero} pagina-${pagina}">
+<body class="tipo-${tipo === "Profesional" ? "pro" : "basica"} hero-${estiloHero} pagina-${pagina}">
   ${tipo === "Profesional" ? `<div class="topbar"><div class="contenedor topbar__in"><span>${icono("clock")} ${esc(r.horario[0][0])}: ${esc(r.horario[0][1])}</span><span>${icono("phone")} ${TELEFONO_DEMO}</span></div></div>` : ""}
   <header class="cabecera">
     <div class="contenedor cabecera__in">
@@ -219,7 +219,7 @@ function documento(r, tipo, { titulo, pagina, cuerpo, nav }) {
 `;
 }
 
-function hero(r, tipo, { conCifras = false } = {}) {
+function hero(r, tipo, { conCifras = false, chips = true } = {}) {
   return `
     <section class="hero" id="inicio">
       <div class="contenedor hero__in">
@@ -233,7 +233,7 @@ function hero(r, tipo, { conCifras = false } = {}) {
           </div>
           ${conCifras ? `<div class="hero__cifras">${r.cifras.slice(0, 3).map((c) => `<div><b>${esc(c.n)}</b><span>${esc(c.t)}</span></div>`).join("")}</div>` : ""}
         </div>
-        <div class="hero__visual">${arte(r)}</div>
+        <div class="hero__visual">${arte(r, { chips })}</div>
       </div>
     </section>`;
 }
@@ -252,7 +252,7 @@ const cabeceraPagina = (titulo, texto, antetitulo) => `
 function basica(r) {
   const tipo = "Básica";
   const nav = [["#servicios", r.itemsTitulo.split(" ")[0] === "Nuestro" ? "Menú" : r.itemsTitulo.split(" ")[0]], ["#nosotros", "Nosotros"], ["#testimonios", "Opiniones"], ["#contacto", "Contacto"]];
-  const cuerpo = `${hero(r, tipo)}${bloqueDestacados(r)}
+  const cuerpo = `${hero(r, tipo, { chips: false })}${bloqueDestacados(r)}
     <section class="seccion" id="servicios">
       <div class="contenedor">
         <header class="encabezado revelar"><p class="antetitulo">${esc(r.itemsTitulo)}</p><h2>${esc(r.itemsIntro)}</h2></header>
@@ -281,7 +281,10 @@ function basica(r) {
         <div class="revelar">${mapa(r)}</div>
       </div>
     </section>`;
-  return { "index.html": documento(r, tipo, { titulo: `${r.nombre} | ${r.eslogan}`, pagina: "inicio", cuerpo, nav }) };
+  // La Básica usa la portada contraria a la Profesional (clara si la otra es
+  // oscura y al revés), para que las dos versiones se distingan a simple vista.
+  const estiloHero = r.estilo.hero === "oscuro" ? "dividido" : "oscuro";
+  return { "index.html": documento(r, tipo, { titulo: `${r.nombre} | ${r.eslogan}`, pagina: "inicio", cuerpo, nav, estiloHero }) };
 }
 
 // ---------- Profesional: varias páginas ----------

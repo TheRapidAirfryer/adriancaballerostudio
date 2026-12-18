@@ -13,7 +13,7 @@ type Props = {
 };
 
 const chip = (activo: boolean) =>
-  `rounded-full border px-4 py-2 text-sm transition ${
+  `shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition ${
     activo ? "border-black bg-black text-white" : "border-black/15 text-neutral-700 hover:border-black/40"
   }`;
 
@@ -40,16 +40,6 @@ export function GaleriaPlantillas({ plantillas, rubros, rubroInicial, tipoInicia
   return (
     <section className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por rubro">
-          <button type="button" className={chip(rubro === "todos")} onClick={() => setRubro("todos")}>
-            Todos los rubros
-          </button>
-          {rubros.map((r) => (
-            <button key={r} type="button" className={chip(rubro === r)} onClick={() => setRubro(r)}>
-              {r}
-            </button>
-          ))}
-        </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo de sitio">
           <button type="button" className={chip(tipo === "todos")} onClick={() => setTipo("todos")}>
             Básica y Profesional
@@ -57,6 +47,16 @@ export function GaleriaPlantillas({ plantillas, rubros, rubroInicial, tipoInicia
           {(Object.keys(TIPOS) as TipoPlantilla[]).map((t) => (
             <button key={t} type="button" className={chip(tipo === t)} onClick={() => setTipo(t)} title={TIPOS[t].detalle}>
               {TIPOS[t].nombre}
+            </button>
+          ))}
+        </div>
+        <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0" role="group" aria-label="Filtrar por rubro">
+          <button type="button" className={chip(rubro === "todos")} onClick={() => setRubro("todos")}>
+            Todos los rubros
+          </button>
+          {rubros.map((r) => (
+            <button key={r} type="button" className={chip(rubro === r)} onClick={() => setRubro(r)}>
+              {r}
             </button>
           ))}
         </div>
