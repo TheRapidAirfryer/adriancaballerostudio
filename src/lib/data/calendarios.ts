@@ -57,4 +57,9 @@ export const calendarios: ClienteCalendario[] = [
     logo: "/clients/costellologo.png",
     meses: [{ slug: "noviembre-2026", label: "Noviembre 2026" }],
   },
+  {
+    slug: "roosters",
+    name: "Roosters",
+    meses: [{ slug: "enero-2027", label: "Enero 2027" }],
+  },
 ];
